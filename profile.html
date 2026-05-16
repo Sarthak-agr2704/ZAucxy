@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - IPL Auction</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/db.js" defer></script>
+    <script src="js/profile.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="text-gradient">IPL Auction</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="auction.html" class="nav-link">Seasoned Auction</a>
+        <a href="match_auction.html" class="nav-link">Match Auction</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="profile.html" class="nav-link active text-secondary">Profile</a>
+        <a href="#" class="nav-link text-danger" id="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<div class="container animate-fade-in">
+    <div class="flex justify-between items-center mb-2">
+        <h2>Team Profile</h2>
+    </div>
+
+    <div class="glass-panel" style="max-width: 600px; margin: 0 auto;">
+        <h3 class="mb-2 text-center text-gradient">Edit Profile Details</h3>
+        
+        <div id="profile-msg" class="text-center mb-1" style="font-weight: 600;"></div>
+
+        <form id="profile-form">
+            <div class="form-group">
+                <label>Team Name</label>
+                <input type="text" id="profile-team" class="form-input" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="profile-email" class="form-input" disabled style="opacity: 0.6; cursor: not-allowed;">
+                <p class="text-muted text-sm" style="font-size: 0.8rem; margin-top: 0.25rem;">Email cannot be changed.</p>
+            </div>
+
+            <div class="form-group">
+                <label>New Password (Leave blank to keep current)</label>
+                <input type="password" id="profile-password" class="form-input" placeholder="Enter new password">
+            </div>
+
+            <button type="submit" class="btn btn-primary pulse-primary mt-1" style="width: 100%;">Save Changes</button>
+        </form>
+    </div>
+    
+    <div class="glass-panel mt-2" style="max-width: 600px; margin: 2rem auto 0; border-color: var(--danger);">
+        <h3 class="text-danger mb-1">Danger Zone</h3>
+        <p class="text-muted mb-1">Resetting your account will delete your roster and reset your wallet/points. This action cannot be undone.</p>
+        <button id="reset-account-btn" class="btn btn-secondary text-danger" style="border-color: var(--danger);">Reset Account</button>
+    </div>
+</div>
+
+</body>
+</html>

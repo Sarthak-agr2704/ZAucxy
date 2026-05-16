@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Auction - IPL Auction</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/db.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="text-gradient">IPL Auction</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="auction.html" class="nav-link">Seasoned Auction</a>
+        <a href="match_auction.html" class="nav-link active">Match Auction</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+    </div>
+</nav>
+
+<div class="container animate-fade-in">
+    <div class="glass-panel text-center mt-2">
+        <h2>Per-Match Auction</h2>
+        <p class="text-muted mt-1 mb-2">Welcome to the Match Auction room. Here teams can bid on wildcard players specifically for the upcoming match.</p>
+        
+        <div class="form-group" style="max-width: 400px; margin: 0 auto;">
+            <label>Select Match</label>
+            <select class="form-input" id="match-select">
+                <option value="1">Match 1: CSK vs RCB</option>
+                <option value="2">Match 2: MI vs DC</option>
+                <option value="3">Match 3: KKR vs SRH</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary mt-1" onclick="alert('Match Auction feature coming soon! You can use Seasoned Auction for now.')">Join Match Auction</button>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Points - IPL Auction</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/db.js" defer></script>
+    <script src="js/points.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="text-gradient">IPL Auction</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="auction.html" class="nav-link">Seasoned Auction</a>
+        <a href="match_auction.html" class="nav-link">Match Auction</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+    </div>
+</nav>
+
+<div class="container animate-fade-in">
+    <div class="glass-panel text-center mb-2">
+        <h2>Assign Player Points</h2>
+        <p class="text-muted mt-1">Simulate post-match points assignment. Points added here will automatically update the team's total score.</p>
+    </div>
+
+    <div class="glass-panel">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <div class="form-group">
+                <label>Select Player</label>
+                <select id="player-select" class="form-input">
+                    <option value="">-- Choose a Player --</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Points to Add</label>
+                <input type="number" id="points-input" class="form-input" placeholder="e.g. 50">
+            </div>
+
+            <button class="btn btn-success" id="assign-points-btn" style="width: 100%; background: var(--success); color: white;">Assign Points</button>
+            <div id="points-msg" class="text-center mt-1" style="font-weight: bold;"></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

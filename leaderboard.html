@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - IPL Auction</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/db.js" defer></script>
+    <script src="js/leaderboard.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="text-gradient">IPL Auction</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="auction.html" class="nav-link">Seasoned Auction</a>
+        <a href="match_auction.html" class="nav-link">Match Auction</a>
+        <a href="leaderboard.html" class="nav-link active">Leaderboard</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <a href="points.html" class="nav-link text-success">Assign Points</a>
+    </div>
+</nav>
+
+<div class="container animate-fade-in">
+    <div class="flex justify-between items-center mb-2">
+        <h2>Global Leaderboard</h2>
+    </div>
+
+    <div class="glass-panel">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Team Name</th>
+                    <th>Manager (Email)</th>
+                    <th>Total Points</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <!-- Data will be populated here -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Auction - Login</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/db.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <style>
+        .auth-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            background: radial-gradient(circle at center, rgba(232, 197, 71, 0.08) 0%, transparent 60%), var(--bg-dark);
+            position: relative;
+        }
+        .top-notice {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            background: rgba(10, 10, 11, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: white;
+            border-bottom: 1px solid var(--surface-border);
+            z-index: 50;
+        }
+        .top-notice a {
+            color: var(--primary);
+        }
+        .auth-box {
+            width: 100%;
+            max-width: 400px;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--surface-border);
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        #error-msg {
+            color: var(--danger);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="top-notice">Welcome to the new platform. <a href="#">Learn more</a> <span style="float:right; margin-right:1rem; cursor:pointer;" onclick="this.parentElement.style.display='none'">✕</span></div>
+    <div class="glass-panel auth-box animate-fade-in" style="margin-top: 2rem;">
+        <div class="text-center mb-2">
+            <div style="width: 40px; height: 2px; background-color: var(--primary); margin: 0 auto 1.5rem;"></div>
+            <h1 style="color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; letter-spacing: -0.02em;">IPL Auction</h1>
+            <div style="color: var(--primary); font-size: 0.75rem; letter-spacing: 0.2em; font-weight: 700; margin-bottom: 1rem;">FANTASY CRICKET PLATFORM</div>
+            <p style="color: var(--text-main); font-size: 1rem; margin-bottom: 0.5rem; font-weight: 400;">Build your dream squad. Outsmart your friends.</p>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" id="tab-login" onclick="switchTab('login')">Login</div>
+            <div class="tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</div>
+        </div>
+
+        <div id="error-msg"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="login-team">Team Name</label>
+                <input type="text" id="login-team" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" class="form-input" required>
+            </div>
+            <button type="submit" class="btn btn-primary pulse-primary" style="width: 100%">Login</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="hidden" onsubmit="handleSignup(event)">
+            <div class="form-group">
+                <label for="signup-team">Team Name</label>
+                <input type="text" id="signup-team" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" class="form-input" required>
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" class="form-input" required>
+            </div>
+            <button type="submit" class="btn btn-primary pulse-primary" style="width: 100%">Create Team</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function switchTab(tab) {
+        document.getElementById('error-msg').style.display = 'none';
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+
+        if (tab === 'login') {
+            document.getElementById('tab-login').classList.add('active');
+            document.getElementById('tab-signup').classList.remove('active');
+            
+            signupForm.classList.add('hidden');
+            signupForm.classList.remove('animate-fade-in');
+            
+            loginForm.classList.remove('hidden');
+            void loginForm.offsetWidth; // Trigger reflow
+            loginForm.classList.add('animate-fade-in');
+        } else {
+            document.getElementById('tab-signup').classList.add('active');
+            document.getElementById('tab-login').classList.remove('active');
+            
+            loginForm.classList.add('hidden');
+            loginForm.classList.remove('animate-fade-in');
+
+            signupForm.classList.remove('hidden');
+            void signupForm.offsetWidth; // Trigger reflow
+            signupForm.classList.add('animate-fade-in');
+        }
+    }
+</script>
+</body>
+</html>

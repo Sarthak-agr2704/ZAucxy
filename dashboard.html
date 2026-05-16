@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - IPL Auction</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/db.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <h2 class="text-gradient">IPL Auction</h2>
+    <div class="nav-links">
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+        <a href="auction.html" class="nav-link">Seasoned Auction</a>
+        <a href="match_auction.html" class="nav-link">Match Auction</a>
+        <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <a href="#" class="nav-link text-danger" id="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<div class="container animate-fade-in">
+    <div class="glass-panel text-center mb-2">
+        <h1 id="team-name">Team Name</h1>
+        <p class="text-muted" id="user-email">user@email.com</p>
+    </div>
+
+    <div class="dashboard-grid mb-2">
+        <div class="glass-panel stat-card">
+            <h3>Wallet Balance</h3>
+            <div class="stat-value text-gradient">₹<span id="wallet-balance">0</span></div>
+            <p class="text-muted">Crores</p>
+        </div>
+        <div class="glass-panel stat-card">
+            <h3>Total Points</h3>
+            <div class="stat-value text-gradient" id="total-points">0</div>
+            <p class="text-muted">Season Points</p>
+        </div>
+        <div class="glass-panel stat-card">
+            <h3>Roster Size</h3>
+            <div class="stat-value text-gradient"><span id="roster-size">0</span> / 25</div>
+            <p class="text-muted">Players</p>
+        </div>
+    </div>
+
+    <div class="glass-panel">
+        <div class="flex justify-between items-center mb-1">
+            <h2>Your Squad</h2>
+        </div>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Player Name</th>
+                        <th>Role</th>
+                        <th>Bought For (₹)</th>
+                        <th>Points Earned</th>
+                    </tr>
+                </thead>
+                <tbody id="roster-table-body">
+                    <!-- Players will be populated here -->
+                </tbody>
+            </table>
+        </div>
+        <div id="empty-roster-msg" class="text-center text-muted mt-2 hidden">
+            You haven't bought any players yet. Go to the Auction room!
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
